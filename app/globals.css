@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a1a;
+  color: #f1f5f9;
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e40;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f8ef7;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #4f8ef7, #00c9a7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #4f8ef7, #00c9a7);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(18, 18, 42, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(79, 142, 247, 0.15);
+}
+
+/* Gradient Button */
+.btn-gradient {
+  background: linear-gradient(135deg, #4f8ef7, #00c9a7);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #00c9a7, #4f8ef7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-gradient:hover::before {
+  opacity: 1;
+}
+
+.btn-gradient span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f8ef7;
+}
+
+.typing-dot:nth-child(1) { animation: bounceDot 1.2s ease-in-out 0s infinite; }
+.typing-dot:nth-child(2) { animation: bounceDot 1.2s ease-in-out 0.2s infinite; }
+.typing-dot:nth-child(3) { animation: bounceDot 1.2s ease-in-out 0.4s infinite; }
+
+@keyframes bounceDot {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* Atom orbit animation */
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+
+/* Speaking rings */
+@keyframes speakRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.speak-ring {
+  animation: speakRing 1.5s ease-out infinite;
+}
+
+.speak-ring:nth-child(2) { animation-delay: 0.5s; }
+.speak-ring:nth-child(3) { animation-delay: 1s; }
+
+/* Floating medical icons */
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(-5deg); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+@keyframes float4 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(-8deg); }
+}
+
+/* Waveform bars */
+@keyframes wave {
+  0%, 100% { height: 8px; }
+  50% { height: 24px; }
+}
+
+.wave-bar:nth-child(1) { animation: wave 1s ease-in-out 0s infinite; }
+.wave-bar:nth-child(2) { animation: wave 1s ease-in-out 0.1s infinite; }
+.wave-bar:nth-child(3) { animation: wave 1s ease-in-out 0.2s infinite; }
+.wave-bar:nth-child(4) { animation: wave 1s ease-in-out 0.3s infinite; }
+.wave-bar:nth-child(5) { animation: wave 1s ease-in-out 0.4s infinite; }
+
+/* Prediction progress bar */
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+.fill-bar {
+  animation: fillBar 1s ease-out forwards;
+}
+
+/* Card hover glow */
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 201, 167, 0.2), 0 0 60px rgba(79, 142, 247, 0.1);
+  border-color: rgba(0, 201, 167, 0.4) !important;
+}
+
+/* Mic pulsing ring */
+@keyframes micPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.mic-pulse-ring {
+  animation: micPulse 1s ease-out infinite;
+}
